@@ -1,0 +1,41 @@
+erDiagram
+    cities ||--o{ stores : "city_id"
+    vendors ||--o{ products : "vendor_id"
+    stores ||--o{ stock : "store_id"
+    products ||--o{ stock : "product_id"
+    products ||--o{ reservations : "product_id"
+    stores ||--o{ reservations : "store_id"
+    stores ||--o{ stock_changes : "store_id"
+    products ||--o{ stock_changes : "product_id"
+    cities {
+        uuid id PK
+        text name UK
+    }
+    stores {
+        uuid id PK
+        uuid city_id FK
+    }
+    vendors {
+        uuid id PK
+        text business_name UK
+    }
+    products {
+        uuid id PK
+        uuid vendor_id FK
+    }
+    stock {
+        uuid store_id PK, FK
+        uuid product_id PK, FK
+    }
+    reservations {
+        uuid order_id PK "ID from Order"
+        uuid product_id PK, FK
+        uuid store_id FK
+    }
+    stock_changes {
+        uuid id PK
+        uuid store_id FK
+        uuid product_id FK
+        uuid changed_by  "ID from User"
+        text request_key UK
+    }

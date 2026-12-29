@@ -1,0 +1,17 @@
+erDiagram
+    riders |o--o{ deliveries : "rider_id"
+    deliveries ||--o{ offers : "order_id"
+    riders ||--o{ offers : "rider_id"
+    riders {
+        uuid user_id PK "ID from User"
+    }
+    deliveries {
+        uuid order_id PK "ID from Order"
+        uuid store_id  "ID from Store"
+        uuid rider_id FK
+    }
+    offers {
+        uuid id PK
+        uuid order_id FK
+        uuid rider_id FK
+    }

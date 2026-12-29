@@ -1,0 +1,41 @@
+erDiagram
+    ledger_transactions ||--o{ ledger_entries : "transaction_id"
+    accounts ||--o{ ledger_entries : "account_id"
+    payments ||--o{ refunds : "payment_id"
+    accounts ||--o{ payouts : "account_id"
+    payments {
+        uuid id PK
+        uuid order_id  "ID from Order"
+        uuid customer_id  "ID from User"
+        text attempt_key UK
+        text gateway_ref UK
+    }
+    gateway_webhooks {
+        text gateway_event_id PK
+    }
+    accounts {
+        uuid id PK
+        uuid owner_id  "ID from User or Store"
+    }
+    ledger_transactions {
+        uuid id PK
+        uuid order_id  "ID from Order"
+        text reference_key UK
+    }
+    ledger_entries {
+        uuid id PK
+        uuid transaction_id FK
+        uuid account_id FK
+    }
+    refunds {
+        uuid id PK
+        uuid payment_id FK
+        text request_key UK
+    }
+    payouts {
+        uuid id PK
+        uuid account_id FK
+    }
+    reconciliation_issues {
+        uuid id PK
+    }

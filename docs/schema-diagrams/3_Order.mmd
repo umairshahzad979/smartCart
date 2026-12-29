@@ -1,0 +1,37 @@
+erDiagram
+    orders ||--o{ order_items : "order_id"
+    orders ||--o{ order_status_history : "order_id"
+    orders ||--o| coupon_uses : "order_id"
+    coupons ||--o{ coupon_uses : "coupon_id"
+    cart_items {
+        uuid customer_id PK "ID from User"
+        uuid product_id PK "ID from Store"
+    }
+    coupons {
+        uuid id PK
+        text code UK
+    }
+    orders {
+        uuid id PK
+        uuid customer_id  "ID from User"
+        uuid store_id  "ID from Store"
+        uuid rider_id  "ID from User"
+    }
+    order_items {
+        uuid order_id PK, FK
+        uuid product_id PK "ID from Store"
+        uuid vendor_id  "ID from Store"
+    }
+    order_status_history {
+        uuid id PK
+        uuid order_id FK
+        uuid changed_by  "ID from User"
+    }
+    coupon_uses {
+        uuid order_id PK, FK
+        uuid coupon_id FK
+        uuid customer_id  "ID from User"
+    }
+    cashback_rules {
+        uuid id PK
+    }

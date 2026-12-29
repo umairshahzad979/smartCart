@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor C as Customer
+    participant U as User
+    participant S as Store
+    participant O as Order<br/>(Temporal)
+    participant P as Payment
+    participant G as Card gateway<br/>(simulated)
+    participant D as Delivery
+    participant W as Workers<br/>(notify, history)
+    actor K as Picker
+    actor R as Rider
+
+    Note over C,R: Solid arrow = direct request or message. Dashed arrow = event through Kafka.
+
+    C->>U: 1. Sign in (returns a token)
+    C->>S: 2. Browse products
+    C->>O: 3. Check out
+    O->>S: 4. Reserve stock (returns prices)
+    O->>P: 5. Start payment
+    P->>G: 5. Authorize card
+    alt Paid within 10 minutes
+        G->>P: 6. Webhook: authorized
+        P-->>O: 6. payment.authorized
+        O-->>W: 7. order.confirmed
+        K->>O: 8. Pick and pack items
+        O->>D: 9. Find a rider
+        D->>R: 9. Offer the order
+        R->>D: 9. Accept
+        D-->>O: 9. rider.assigned
+        R->>O: 10. Mark as delivered
+        O->>P: 11. Take the money, write the ledger
+        O-->>D: 12. order.delivered (rider is free)
+        O-->>W: 12. order.delivered (send receipt)
+        W->>C: 12. Receipt
+    else Not paid in 10 minutes
+        O->>S: Release stock
+        O-->>W: order.cancelled
+        W->>C: Order cancelled
+    end

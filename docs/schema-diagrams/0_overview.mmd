@@ -1,0 +1,14 @@
+flowchart LR
+    U[("User<br/>users")]
+    S[("Store<br/>stores, products, stock")]
+    O[("Order<br/>orders, order_items")]
+    P[("Payment<br/>payments, ledger")]
+    D[("Delivery<br/>deliveries, offers")]
+    O -. "customer_id, rider_id" .-> U
+    O -. "store_id, product_id, vendor_id" .-> S
+    S -. "reservations.order_id" .-> O
+    P -. "payments.order_id" .-> O
+    D -. "deliveries.order_id" .-> O
+    P -. "customer_id, owner_id" .-> U
+    D -. "riders.user_id" .-> U
+    U -. "store_id, vendor_id" .-> S
