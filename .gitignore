@@ -1,2 +1,16 @@
 docs/later
 TRACKER.md
+
+# Secrets: real settings and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
